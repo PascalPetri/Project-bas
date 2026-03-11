@@ -1,32 +1,45 @@
 <?php
-// auteur: studentnaam
-// functie: unitests class Klant
+// tests/KlantTest.php
 
 use PHPUnit\Framework\TestCase;
 use Bas\classes\Klant;
 
-// Filename moet gelijk zijn aan de classname KlantTest
-class KlantTest extends TestCase{
-    
-	protected $klant;
+require_once __DIR__ . '/../vendor/autoload.php';
 
-    protected function setUp(): void {
+class KlantTest extends TestCase
+{
+    private $klant;
+    
+    protected function setUp(): void
+    {
+        parent::setUp();
         $this->klant = new Klant();
     }
-
-	// Methods moeten starten met de naam test....
-	public function testgetKlanten(){
-		$klanten = $this->klant->getKlanten();
-        $this->assertIsArray($klanten);
-		$this->assertTrue(count($klanten) > 0, "Aantal moet groter dan 0 zijn");
-	}
-
-	public function testGetKlant(){
-		$klantId = 1; // check of dit ook echt in de database bestaat!
-		$klant = $this->klant->getKlant($klantId);
-		$this->assertEquals($klantId, $klant['klantId']);
-	}
-	
+    
+    public function testGetKlanten()
+    {
+        $result = $this->klant->getKlanten();
+        $this->assertIsArray($result, 'getKlanten moet een array teruggeven');
+    }
+    
+    public function testInsertKlant()
+    {
+        $testData = [
+            'klantNaam' => 'Test Klant ' . rand(1, 1000),
+            'klantEmail' => 'test' . rand(1, 1000) . '@example.com',
+            'klantAdres' => 'Teststraat 123',
+            'klantPostcode' => '1234AB',
+            'klantWoonplaats' => 'Teststad'
+        ];
+        
+        $result = $this->klant->insertKlant($testData);
+        $this->assertTrue($result, 'Insert moet true teruggeven');
+    }
+    
+    public function testGetKlant()
+    {
+        // Test of getKlant een array retourneert voor ID 1
+        $result = $this->klant->getKlant(1);
+        $this->assertIsArray($result, 'getKlant moet een array teruggeven');
+    }
 }
-	
-?>

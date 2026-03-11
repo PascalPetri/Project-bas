@@ -1,0 +1,221 @@
+/* Algemene stijlen */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* alles horizontaal centreren */
+    padding: 20px;
+}
+
+/* Kopteksten */
+h1 {
+    margin-top: 200px;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #666;
+    text-align: center;
+}
+
+/* Formulier stijlen - ALLEEN FORM LICHTBLAUW */
+form {
+    max-width: 600px;   /* was 400px */
+    width: 100%;
+    background-color: #e6f3ff;
+    padding: 30px;      /* was 20px */
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: normal;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #99ccff;
+    border-radius: 3px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border-color: #3399ff;
+    box-shadow: 0 0 5px rgba(51, 153, 255, 0.3);
+}
+
+/* Foutmelding */
+.error {
+    color: red;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-left: 3px solid red;
+    background-color: #fff0f0;
+    border-radius: 3px;
+    max-width: 400px;
+}
+
+/* Succesmelding */
+.success {
+    color: green;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-left: 3px solid green;
+    background-color: #f0fff0;
+    border-radius: 3px;
+    max-width: 400px;
+}
+
+/* Button groep */
+.button-group {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+}
+
+/* Submit button */
+input[type="submit"] {
+    padding: 8px 20px;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+/* Terug link */
+a {
+    margin-left: 15px;
+    color: #3399ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #2679c9;
+}
+
+/* Tabel stijlen voor read.php */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #f2f2f2;
+    color: #333;
+    font-weight: bold;
+    text-align: left;
+    padding: 12px;
+    border-bottom: 2px solid #ddd;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Actie knoppen in tabel */
+.action-links {
+    display: flex;
+    gap: 10px;
+}
+
+.action-links a {
+    margin-left: 0;
+    padding: 3px 10px;
+    background-color: #f2f2f2;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.action-links a:hover {
+    background-color: #e0e0e0;
+    text-decoration: none;
+}
+
+/* Navigatie links */
+.nav-links {
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+.nav-links a {
+    margin-left: 0;
+    margin-right: 15px;
+    padding: 5px 15px;
+    background-color: #f2f2f2;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.nav-links a:hover {
+    background-color: #e0e0e0;
+    text-decoration: none;
+}
+
+/* Responsive design */
+@media screen and (max-width: 600px) {
+    form {
+        max-width: 100%;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px 5px;
+    }
+
+    .action-links {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+}

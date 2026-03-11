@@ -1,8 +1,8 @@
 <?php
-// auteur: studentnaam
+// auteur: Pascal Petri
 // functie: configuratiebestand
 
-define("DATABASE", "bas_2022");
+define("DATABASE", "bas_project");
 define("SERVERNAME", "localhost");
 define("USERNAME", "root");
 define("PASSWORD", "");

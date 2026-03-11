@@ -5,13 +5,15 @@ namespace Bas\classes;
 
 use Bas\classes\Database;
 use Bas\classes\TableHelper;
+use PDO;
+use PDOException;
 
 class Klant extends Database{
 	public $klantId;
 	public $klantemail = null;
 	public $klantnaam;
 	public $klantwoonplaats;
-	private $table_name = "Klant";	
+	private $table_name = "klant";	// Kleine letters, zoals in database
 
 	// Methods
 	
@@ -28,38 +30,37 @@ class Klant extends Database{
 	}
 
 	/**
-	 * Summary of getKlant
-	 * @return mixed
+	 * Summary of getKlanten - Haalt ALLE klanten uit database
+	 * @return array
 	 */
 	public function getKlanten() : array {
-		// testdata
-		$lijst = [
-            ['klantId' => 1, 'klantEmail' => 'test1@example.com', 'klantNaam' => 'Test 1', 'klantWoonplaats' => 'City 1'],
-            ['klantId' => 2, 'klantEmail' => 'test2@example.com', 'klantNaam' => 'Test 2', 'klantWoonplaats' => 'City 2']
-            // Add more expected data as needed
-        ];
-
-		// Doe een query: dit is een prepare en execute in 1 zonder placeholders
-		// $lijst = $conn->query("select invullen")->fetchAll();
-		
-		return $lijst;
+		try {
+			// Echte database query
+			$sql = "SELECT * FROM " . $this->table_name;
+			$stmt = self::$conn->query($sql);
+			return $stmt->fetchAll(PDO::FETCH_ASSOC);
+		} catch (PDOException $e) {
+			error_log("Fout bij getKlanten: " . $e->getMessage());
+			return []; // Lege array bij fout
+		}
 	}
 
- /**
-  * Summary of getKlant
-  * @param int $klantId
-  * @return mixed
-  */
+	/**
+	 * Summary of getKlant - Haalt 1 specifieke klant uit database
+	 * @param int $klantId
+	 * @return array
+	 */
 	public function getKlant(int $klantId) : array {
-
-		// Doe een fetch op $klantId
-		
-		// testdata
-		$lijst = 
-            ['klantId' => 1, 'klantEmail' => 'test1@example.com', 'klantNaam' => 'Test 1', 'klantWoonplaats' => 'City 1']
-        ;
-
-		return $lijst;
+		try {
+			$sql = "SELECT * FROM " . $this->table_name . " WHERE klantId = :klantId";
+			$stmt = self::$conn->prepare($sql);
+			$stmt->execute([':klantId' => $klantId]);
+			$result = $stmt->fetch(PDO::FETCH_ASSOC);
+			return $result ? $result : [];
+		} catch (PDOException $e) {
+			error_log("Fout bij getKlant: " . $e->getMessage());
+			return [];
+		}
 	}
 	
 	public function dropDownKlant($row_selected = -1){
@@ -70,21 +71,23 @@ class Klant extends Database{
 		echo "<label for='Klant'>Choose a klant:</label>";
 		echo "<select name='klantId'>";
 		foreach ($lijst as $row){
-			if($row_selected == $row["klantId"]){
-				echo "<option value='$row[klantId]' selected='selected'> $row[klantNaam] $row[klantEmail]</option>\n";
-			} else {
-				echo "<option value='$row[klantId]'> $row[klantNaam] $row[klantEmail]</option>\n";
-			}
+			$selected = ($row_selected == $row["klantId"]) ? "selected='selected'" : "";
+			echo "<option value='" . $row['klantId'] . "' " . $selected . "> " . $row['klantNaam'] . " " . $row['klantEmail'] . "</option>\n";
 		}
 		echo "</select>";
 	}
 
- /**
-  * Summary of showTable
-  * @param mixed $lijst
-  * @return void
-  */
+	/**
+	 * Summary of showTable
+	 * @param mixed $lijst
+	 * @return void
+	 */
 	public function showTable($lijst) : void {
+
+		if (empty($lijst)) {
+			echo "<p>Geen klanten gevonden in de database.</p>";
+			return;
+		}
 
 		$txt = "<table>";
 
@@ -96,20 +99,20 @@ class Klant extends Database{
 			$txt .=  "<td>" . $row["klantId"] . "</td>";
 			$txt .=  "<td>" . $row["klantNaam"] . "</td>";
 			$txt .=  "<td>" . $row["klantEmail"] . "</td>";
-			$txt .=  "<td>" . $row["klantWoonplaats"] . "</td>";
+			$txt .=  "<td>" . ($row["klantWoonplaats"] ?? '') . "</td>";
 			
 			//Update
 			// Wijzig knopje
         	$txt .=  "<td>";
 			$txt .= " 
-            <form method='post' action='update.php?klantId={$row['klantId']}' >       
+            <form method='post' action='update.php?klantId=" . $row['klantId'] . "' >       
                 <button name='update'>Wzg</button>	 
             </form> </td>";
 
 			//Delete
 			$txt .=  "<td>";
 			$txt .= " 
-            <form method='post' action='delete.php?klantId={$row['klantId']}' >       
+            <form method='post' action='delete.php?klantId=" . $row['klantId'] . "' >       
                 <button name='verwijderen'>Verwijderen</button>	 
             </form> </td>";	
 			$txt .= "</tr>";
@@ -119,20 +122,50 @@ class Klant extends Database{
 	}
 
 	// Delete klant
- /**
-  * Summary of deleteKlant
-  * @param int $klantId
-  * @return bool
-  */
+	/**
+	 * Summary of deleteKlant
+	 * @param int $klantId
+	 * @return bool
+	 */
 	public function deleteKlant(int $klantId) : bool {
-
-		return true;
-	
+		try {
+			$sql = "DELETE FROM " . $this->table_name . " WHERE klantId = :klantId";
+			$stmt = self::$conn->prepare($sql);
+			return $stmt->execute([':klantId' => $klantId]);
+		} catch (PDOException $e) {
+			error_log("Fout bij deleteKlant: " . $e->getMessage());
+			return false;
+		}
 	}
 
+	/**
+	 * Summary of updateKlant
+	 * @param array $row
+	 * @return bool
+	 */
 	public function updateKlant($row) : bool{
-
-		return true;
+		try {
+			$sql = "UPDATE " . $this->table_name . " 
+					SET klantNaam = :klantNaam, 
+						klantEmail = :klantEmail,
+						klantAdres = :klantAdres,
+						klantPostcode = :klantPostcode,
+						klantWoonplaats = :klantWoonplaats
+					WHERE klantId = :klantId";
+			
+			$stmt = self::$conn->prepare($sql);
+			return $stmt->execute([
+				':klantId' => $row['klantId'],
+				':klantNaam' => $row['klantNaam'],
+				':klantEmail' => $row['klantEmail'],
+				':klantAdres' => $row['klantAdres'] ?? null,
+				':klantPostcode' => $row['klantPostcode'] ?? null,
+				':klantWoonplaats' => $row['klantWoonplaats'] ?? null
+			]);
+		} catch (PDOException $e) {
+			error_log("Fout bij updateKlant: " . $e->getMessage());
+			return false;
+		}
 	}
 	
 	
@@ -142,30 +175,54 @@ class Klant extends Database{
 	 */
 	private function BepMaxKlantId() : int {
 		
-	// Bepaal uniek nummer
-	$sql="SELECT MAX(klantId)+1 FROM $this->table_name";
-	return  (int) self::$conn->query($sql)->fetchColumn();
-}
+		try {
+			// Bepaal uniek nummer
+			$sql = "SELECT MAX(klantId) FROM " . $this->table_name;
+			$result = self::$conn->query($sql);
+			$maxId = $result->fetchColumn();
+			return ($maxId !== false && $maxId !== null) ? (int)$maxId + 1 : 1;
+		} catch (PDOException $e) {
+			error_log("Fout bij BepMaxKlantId: " . $e->getMessage());
+			return 1;
+		}
+	}
 	
 	
 	/**
 	 * Summary of insertKlant
-	 * @param mixed $row
-	 * @return mixed
+	 * @param array $row
+	 * @return bool
 	 */
-	public function insertKlant($row){
+	public function insertKlant($row) : bool {
 		
-		// Bepaal een unieke klantId
-		$klantId = $this->BepMaxKlantId();
+		try {
+			// Bepaal een unieke klantId
+			$klantId = $this->BepMaxKlantId();
 
-		// query
-		
-		
-		// Prepare
-		
-		
-		// Execute 'klantId'=>$klantId,
-				
+			// query met alle velden
+			$sql = "INSERT INTO " . $this->table_name . " 
+					(klantId, klantNaam, klantEmail, klantAdres, klantPostcode, klantWoonplaats) 
+					VALUES 
+					(:klantId, :klantNaam, :klantEmail, :klantAdres, :klantPostcode, :klantWoonplaats)";
+			
+			// Prepare
+			$stmt = self::$conn->prepare($sql);
+			
+			// Execute
+			return $stmt->execute([
+				':klantId' => $klantId,
+				':klantNaam' => $row['klantNaam'],
+				':klantEmail' => $row['klantEmail'],
+				':klantAdres' => $row['klantAdres'] ?? null,
+				':klantPostcode' => $row['klantPostcode'] ?? null,
+				':klantWoonplaats' => $row['klantWoonplaats'] ?? null
+			]);
+			
+		} catch (PDOException $e) {
+			// Log de fout
+			error_log("Fout bij insertKlant: " . $e->getMessage());
+			return false;
+		}
 	}
 }
 ?>

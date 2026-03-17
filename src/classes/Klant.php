@@ -46,6 +46,23 @@ class Klant extends Database{
 	}
 
 	/**
+	 * Summary of getKlantById - Voor update.php
+	 * @param int $id
+	 * @return array|false
+	 */
+	public function getKlantById($id) {
+		try {
+			$query = "SELECT * FROM " . $this->table_name . " WHERE klantId = :id";
+			$stmt = self::$conn->prepare($query);
+			$stmt->execute(['id' => $id]);
+			return $stmt->fetch(PDO::FETCH_ASSOC);
+		} catch (PDOException $e) {
+			error_log("Fout bij getKlantById: " . $e->getMessage());
+			return false;
+		}
+	}
+
+	/**
 	 * Summary of getKlant - Haalt 1 specifieke klant uit database
 	 * @param int $klantId
 	 * @return array
@@ -59,6 +76,23 @@ class Klant extends Database{
 			return $result ? $result : [];
 		} catch (PDOException $e) {
 			error_log("Fout bij getKlant: " . $e->getMessage());
+			return [];
+		}
+	}
+	
+	/**
+	 * Summary of searchKlant - Voor zoekfunctie in read.php
+	 * @param string $zoekterm
+	 * @return array
+	 */
+	public function searchKlant($zoekterm) : array {
+		try {
+			$sql = "SELECT * FROM " . $this->table_name . " WHERE klantNaam LIKE :zoekterm";
+			$stmt = self::$conn->prepare($sql);
+			$stmt->execute([':zoekterm' => '%' . $zoekterm . '%']);
+			return $stmt->fetchAll(PDO::FETCH_ASSOC);
+		} catch (PDOException $e) {
+			error_log("Fout bij searchKlant: " . $e->getMessage());
 			return [];
 		}
 	}
@@ -78,7 +112,7 @@ class Klant extends Database{
 	}
 
 	/**
-	 * Summary of showTable
+	 * Summary of showTable - AANGEPAST met LINKS in plaats van formulieren
 	 * @param mixed $lijst
 	 * @return void
 	 */
@@ -99,22 +133,16 @@ class Klant extends Database{
 			$txt .=  "<td>" . $row["klantId"] . "</td>";
 			$txt .=  "<td>" . $row["klantNaam"] . "</td>";
 			$txt .=  "<td>" . $row["klantEmail"] . "</td>";
+			$txt .=  "<td>" . ($row["klantAdres"] ?? '') . "</td>";
+			$txt .=  "<td>" . ($row["klantPostcode"] ?? '') . "</td>";
 			$txt .=  "<td>" . ($row["klantWoonplaats"] ?? '') . "</td>";
 			
-			//Update
-			// Wijzig knopje
-        	$txt .=  "<td>";
-			$txt .= " 
-            <form method='post' action='update.php?klantId=" . $row['klantId'] . "' >       
-                <button name='update'>Wzg</button>	 
-            </form> </td>";
-
-			//Delete
-			$txt .=  "<td>";
-			$txt .= " 
-            <form method='post' action='delete.php?klantId=" . $row['klantId'] . "' >       
-                <button name='verwijderen'>Verwijderen</button>	 
-            </form> </td>";	
+			// Actie kolom met LINKS (zelfde als zoekresultaten)
+			$txt .= "<td>";
+			$txt .= "<a href='update.php?id=" . $row['klantId'] . "' class='btn-edit'>Wijzig</a> | ";
+			$txt .= "<a href='delete.php?id=" . $row['klantId'] . "' class='btn-delete' onclick='return confirm(\"Weet u het zeker?\")'>Verwijderen</a>";
+			$txt .= "</td>";    
+			
 			$txt .= "</tr>";
 		}
 		$txt .= "</table>";

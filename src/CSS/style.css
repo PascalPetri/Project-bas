@@ -1,8 +1,215 @@
-table, th, td {
-    background-color: aquamarine;
-    border: 1px solid black;
+/* read.css - Styling voor het klantoverzicht */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-th{
-    background-color: grey;    
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #3498db;
+    font-size: 32px;
+}
+
+h2 {
+    color: #34495e;
+    margin: 25px 0 15px 0;
+    font-size: 24px;
+}
+
+/* Navigatie */
+nav {
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+nav a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: #3498db;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Zoekformulier */
+form[method="GET"] {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+form[method="GET"] input[type="text"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+form[method="GET"] input[type="text"]:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+form[method="GET"] input[type="submit"] {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form[method="GET"] input[type="submit"]:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Tabel styling */
+table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+table th {
+    background-color: #2c3e50;
+    color: white;
+    font-weight: 600;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ecf0f1;
+    color: #555;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:hover {
+    background-color: #f5f9ff;
+    transition: background-color 0.3s ease;
+}
+
+/* Actie knoppen in tabel */
+table td a {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 0 3px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+table td a[href*="update"] {
+    background-color: #27ae60;
+    color: white;
+}
+
+table td a[href*="update"]:hover {
+    background-color: #219a52;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(39, 174, 96, 0.3);
+}
+
+table td a[href*="delete"] {
+    background-color: #e74c3c;
+    color: white;
+}
+
+table td a[href*="delete"]:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(231, 76, 60, 0.3);
+}
+
+/* Lege staat melding */
+p {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 15px 20px;
+    border-radius: 5px;
+    border-left: 4px solid #ffc107;
+    margin: 20px 0;
+}
+
+/* Zoekresultaten sectie */
+table + p {
+    margin-top: 20px;
+}
+
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    form[method="GET"] {
+        flex-direction: column;
+    }
+    
+    form[method="GET"] input[type="text"],
+    form[method="GET"] input[type="submit"] {
+        width: 100%;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    table td, table th {
+        padding: 8px 10px;
+    }
+    
+    table td a {
+        display: block;
+        margin: 5px 0;
+        text-align: center;
+    }
 }
